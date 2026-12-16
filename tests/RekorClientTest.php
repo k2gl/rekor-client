@@ -583,7 +583,7 @@ final class RekorClientTest extends TestCase
         int $retries = 2,
     ): RekorClient {
         $psr17 = new Psr17Factory;
-        $http = $this->createMock(ClientInterface::class);
+        $http = $this->createStub(ClientInterface::class);
         $http->method('sendRequest')->willReturnCallback($handler);
         $this->slept = [];
 
