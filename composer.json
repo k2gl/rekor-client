@@ -35,10 +35,9 @@
     "k2gl/signed-note": "^1.1"
   },
   "require-dev": {
-    "phpunit/phpunit": "^10|^11|^12",
+    "phpunit/phpunit": "^10|^11|^12|^13",
     "phpstan/phpstan": "^2.1",
-    "laravel/pint": "~1.20.0",
-    "k2gl/phpunit-fluent-assertions": "^12",
+    "k2gl/phpunit-fluent-assertions": "^12|^13",
     "nyholm/psr7": "^1.8",
     "k2gl/composer-attest": "^1.1",
     "k2gl/composer-license-gate": "^1.0"
