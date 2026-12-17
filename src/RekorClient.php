@@ -228,6 +228,8 @@ final class RekorClient
     /** @param array<string, mixed> $entry */
     private function parseV2Entry(array $entry): TransparencyLogEntry
     {
+        // ProtoJSON can omit the first entry's zero index.
+        $entry += ['logIndex' => 0];
         $kindVersion = Json::object($entry, 'kindVersion');
         $integratedTime = isset($entry['integratedTime']) ? Json::intString($entry, 'integratedTime') : 0;
 
@@ -249,7 +251,7 @@ final class RekorClient
         if (! isset($entry['inclusionProof'])) {
             return null;
         }
-        $proof = Json::object($entry, 'inclusionProof');
+        $proof = Json::object($entry, 'inclusionProof') + ['logIndex' => 0, 'hashes' => []];
 
         return new InclusionProof(
             logIndex: Json::intString($proof, 'logIndex'),
