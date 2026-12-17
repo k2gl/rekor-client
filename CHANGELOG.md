@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1
+
+- Accept Rekor v2's first-entry responses when ProtoJSON omits the zero entry and
+  proof indexes and the empty inclusion path for a single-entry tree.
+
 ## 1.4.0
 
 - `RekorClient::entry($logIndex)` reads an entry back from a **v1** log

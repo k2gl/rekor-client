@@ -90,6 +90,19 @@ final class RekorClientTest extends TestCase
         fact($bundle['verificationMaterial']['tlogEntries'][0]['kindVersion']['kind'])->is('hashedrekord');
     }
 
+    public function testParsesTheFirstEntryWithOmittedProtoJsonDefaults(): void
+    {
+        // Entry from the upstream v0.0.30 conformance fixture rekor2-server-ecdsa-p384.
+        $client = $this->client(fn (): ResponseInterface => $this->response(201, $this->fixture('rekor-v2-first-entry-response.json')));
+
+        $entry = $client->submitHashedRekord('d', 's', Verifier::publicKey('k', KeyDetails::PKIX_ED25519));
+
+        fact($entry->logIndex)->is(0);
+        fact($entry->inclusionProof?->logIndex)->is(0);
+        fact($entry->inclusionProof?->treeSize)->is(1);
+        fact($entry->inclusionProof?->hashes)->is([]);
+    }
+
     public function testCertificateVerifierIsSentAsX509(): void
     {
         $captured = null;
