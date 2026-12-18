@@ -167,5 +167,9 @@ versions, and **reading** entries back — a v2 log through the tlog-tiles API, 
 through its REST API. Verifying an entry already in a bundle — identity, signature,
 timestamps — is what [`k2gl/sigstore-verify`](https://github.com/k2gl/sigstore-verify) does.
 
+## Further reading
+
+- [Recording and checking transparency log entries](docs/log-verification.md)
+
 ## Pull requests are always welcome
 [Collaborate with pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)
