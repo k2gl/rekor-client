@@ -2,6 +2,8 @@
 *.dist export-ignore
 *.dist.php export-ignore
 *.md export-ignore
+docs/ export-ignore
+Makefile export-ignore
 tests/ export-ignore
 phpunit.xml export-ignore
 phpstan.neon export-ignore
