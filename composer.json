@@ -39,7 +39,7 @@
     "phpstan/phpstan": "^2.1",
     "k2gl/phpunit-fluent-assertions": "^12|^13",
     "nyholm/psr7": "^1.8",
-    "k2gl/composer-attest": "^1.4",
+    "k2gl/composer-attest": "^1.5",
     "k2gl/composer-license-gate": "^1.0"
   },
   "config": {
@@ -51,7 +51,10 @@
   "extra": {
     "k2gl-attest": {
       "mode": "enforce",
-      "require-attestation-for": ["k2gl/sigstore-bundle", "k2gl/signed-note"]
+      "require-release-provenance-for": {
+        "k2gl/sigstore-bundle": "k2gl/sigstore-bundle/.github/workflows/attest.yml",
+        "k2gl/signed-note": "k2gl/signed-note/.github/workflows/attest.yml"
+      }
     },
     "k2gl-license-gate": {
       "mode": "warn",
